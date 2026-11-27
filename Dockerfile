@@ -1,7 +1,10 @@
 # Production image for Railway (or any Docker host): PHP 8.3 + Apache.
 FROM php:8.3-apache
 
-RUN docker-php-ext-install pdo_mysql mysqli \
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends unzip \
+    && rm -rf /var/lib/apt/lists/* \
+    && docker-php-ext-install pdo_mysql mysqli \
     && a2enmod rewrite headers \
     && rm -f /etc/apache2/sites-enabled/000-default.conf \
     && : > /etc/apache2/ports.conf
